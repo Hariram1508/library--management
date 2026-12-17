@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import mongoose from 'mongoose';
 import Book from './models/Book.js';
+import { getMongoUri } from './config/env.js';
 
 const books = [
   {
@@ -90,11 +91,7 @@ const books = [
 ];
 
 async function seedBooks() {
-  if (!process.env.MONGO_URI) {
-    throw new Error('MONGO_URI is required. Add it to server/.env before seeding.');
-  }
-
-  await mongoose.connect(process.env.MONGO_URI);
+  await mongoose.connect(getMongoUri());
   const result = await Book.bulkWrite(
     books.map(book => ({
       updateOne: {

@@ -15,8 +15,8 @@ Install Node.js 20+ and MongoDB Community Server, or create a free MongoDB Atlas
 ### Backend
 ```bash
 cd server
-cp .env.example .env
-# Edit MONGO_URI and JWT_SECRET in .env
+Copy-Item .env.example .env
+# Set MONGO_URI to your MongoDB connection string and replace JWT_SECRET.
 npm install
 npm run dev
 ```

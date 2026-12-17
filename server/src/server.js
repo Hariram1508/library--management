@@ -13,7 +13,18 @@ import { notFound, errorHandler } from './middleware/errorMiddleware.js';
 
 const app = express();
 app.use(helmet());
-app.use(cors({ origin: process.env.CLIENT_URL?.split(',') || 'http://localhost:5173' }));
+const clientOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
+  .split(',')
+  .map(origin => origin.trim())
+  .filter(Boolean)
+  .map(origin => {
+    const url = new URL(origin);
+    if (!['http:', 'https:'].includes(url.protocol)) {
+      throw new Error('CLIENT_URL entries must use HTTP or HTTPS.');
+    }
+    return url.origin;
+  });
+app.use(cors({ origin: clientOrigins }));
 app.use(express.json({ limit: '1mb' }));
 app.use('/api', rateLimit({ windowMs: 15 * 60 * 1000, max: 250 }));
 app.get('/api/health', (_req, res) => res.json({ status: 'ok', message: 'Library API is running' }));
