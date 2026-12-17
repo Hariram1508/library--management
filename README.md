@@ -22,11 +22,11 @@ npm run dev
 ```
 Backend runs at http://localhost:5000. Health check: http://localhost:5000/api/health
 
-To add the starter catalogue to MongoDB, run this once from the `server` directory:
+To add the 100-book catalogue, including Tamil and English comedy and story books, run this from the `server` directory:
 ```bash
 npm run seed
 ```
-This adds 12 sample books and can be safely rerun; it does not overwrite existing books.
+The seed can be safely rerun; it adds missing books and does not overwrite existing books.
 
 ### Frontend (new terminal)
 ```bash
